@@ -270,14 +270,23 @@
         if (typeof playSound === 'function' && typeof gameOverJingle !== 'undefined') playSound(gameOverJingle);
 
         const nextLesson = course.lessons[lessonIndex + 1];
+        // 次がハードモード対策のレッスンなら、先にノーマルモードのゲームをすすめる
+        const nextIsHard = !!(nextLesson && nextLesson.hardMode);
+        let nextButton = '';
+        if (nextIsHard) {
+            nextButton = `<button class="tu-btn tu-btn-hard" onclick="Tutorial.startLesson('${nextLesson.id}')">ハードモード対策へ →</button>`;
+        } else if (nextLesson) {
+            nextButton = `<button class="tu-btn tu-btn-primary" onclick="Tutorial.startLesson('${nextLesson.id}')">次のレッスンへ →</button>`;
+        }
         content.innerHTML = `
             <div class="tu-card tu-complete">
                 <div class="tu-complete-icon" aria-hidden="true">🎉</div>
                 <h2 class="tu-complete-title">クリア！</h2>
                 <p class="tu-complete-message">${rich(lesson.clearMessage)}</p>
+                ${nextIsHard ? '<p class="tu-complete-ready">ここまででノーマルモードに挑戦する準備はできたよ。早速ゲームにチャレンジしよう！</p>' : ''}
                 ${progressBar(countDone(course), course.lessons.length)}
                 <div class="tu-complete-actions">
-                    ${nextLesson ? `<button class="tu-btn tu-btn-primary" onclick="Tutorial.startLesson('${nextLesson.id}')">次のレッスンへ →</button>` : ''}
+                    ${nextButton}
                     <button class="tu-btn tu-btn-sub" onclick="Tutorial.startLesson('${lesson.id}')">もう一度復習する</button>
                     <button class="tu-btn tu-btn-sub" onclick="Tutorial.openCourse('${course.id}')">講座一覧へ戻る</button>
                 </div>

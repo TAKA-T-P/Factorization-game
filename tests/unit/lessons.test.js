@@ -68,6 +68,10 @@ test('3講座・各5レッスン・全15レッスンがある', () => {
     ids.forEach(id => assert.match(id, /^(expansion|factorization|square-root)-0[1-5]$/));
 });
 
+test('各講座の LESSON 5 だけがハードモード対策', () => {
+    courses.forEach(c => c.lessons.forEach((l, i) => assert.equal(!!l.hardMode, i === 4, l.id)));
+});
+
 test('講座に色・説明が設定されている', () => {
     const themes = { expansion: 'expand', factorization: 'factor', 'square-root': 'root' };
     courses.forEach(c => {

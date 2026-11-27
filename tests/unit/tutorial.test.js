@@ -148,7 +148,13 @@ test('全15レッスンを、まちがえながらでも最後まで進めて完
             assert.ok(done.textContent.includes('もう一度復習する'));
             assert.ok(done.textContent.includes('講座一覧へ戻る'));
             const isLast = i === course.lessons.length - 1;
-            assert.equal(done.textContent.includes('次のレッスンへ'), !isLast, lesson.id);
+            // LESSON 4 のあとはハードモード対策なので、先にノーマルモードのゲームをすすめ、赤いボタンで進む
+            const beforeHard = i === 3;
+            assert.equal(done.textContent.includes('次のレッスンへ'), !isLast && !beforeHard, lesson.id);
+            assert.equal(done.textContent.includes('ここまででノーマルモードに挑戦する準備はできたよ。早速ゲームにチャレンジしよう！'), beforeHard, lesson.id);
+            const hardButton = done.querySelector('.tu-btn-hard');
+            assert.equal(!!hardButton, beforeHard, lesson.id);
+            if (hardButton) assert.equal(hardButton.textContent, 'ハードモード対策へ →');
             assert.ok(!done.textContent.includes('ゲームに挑戦'), lesson.id);
             const saved = JSON.parse(window.localStorage.getItem(KEY));
             assert.equal(saved.version, 1);

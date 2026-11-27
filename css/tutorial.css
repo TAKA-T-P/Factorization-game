@@ -1100,6 +1100,32 @@
     margin: 6px 0 12px;
 }
 
+.tu-complete-ready {
+    max-width: 420px;
+    margin: 0 auto 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #fef3c7;
+    border: 2px solid #fbbf24;
+    color: #78350f;
+    font-size: clamp(14px, 3.8vw, 16px);
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* ハードモード対策へ進むボタン（ゲームのハードモードと同じ赤） */
+.tu-btn-hard {
+    background: linear-gradient(45deg, #dc2626, #ef4444);
+    border-color: #dc2626;
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(220, 38, 38, 0.3);
+}
+
+.tu-btn-hard:not(:disabled):hover {
+    background: linear-gradient(45deg, #b91c1c, #dc2626);
+    transform: translateY(-1px);
+}
+
 .tu-complete-actions {
     display: flex;
     flex-direction: column;
